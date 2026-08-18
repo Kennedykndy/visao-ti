@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
+    <title>Visão TI Sistema de Consulta</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- ==================================================
+           BARRA DE TÍTULO
+      ================================================== -->
+
+      <header class="titlebar">
+        <div class="logo"></div>
+
+        <div class="title">
+          Visão TI Sistema de Consulta
+          <small>V1.5</small>
+        </div>
+
+        <div class="window-actions">
+          <span title="Licença">♧</span>
+          <span>ⓘ</span>
+          <span>?</span>
+          <span>—</span>
+          <span>□</span>
+          <span>×</span>
+        </div>
+      </header>
+
+      <!-- ==================================================
+           MENU
+      ================================================== -->
+
+      <nav class="menu">
+        <div class="menu-item">Arquivo(A)</div>
+        <div class="menu-item">VIP(V)</div>
+        <div class="menu-item">Ferramenta(F)</div>
+        <div class="menu-item">Configuração(C)</div>
+        <div class="menu-item">Duas Janelas(D)</div>
+        <div class="menu-item">Correspondência(M)</div>
+        <div class="menu-item">Ajuda(A)</div>
+
+        <button class="permit" onclick="notify('Painel de licenças aberto')">
+          ▣ Ativar Lentes de Permissão
+        </button>
+      </nav>
+
+      <!-- ==================================================
+           WORKSPACE
+      ================================================== -->
+
+      <div class="workspace">
+        <!-- ==================================================
+             MÓDULOS
+        ================================================== -->
+
+        <aside class="modules">
+          <div class="module active" onclick="selectModule(this, 'Curso')">
+            <div class="icon">▷</div>
+            <span>Curso</span>
+          </div>
+
+          <div class="module" onclick="selectModule(this, 'Telefone')">
+            <div class="icon">▯</div>
+            <span>Telefone</span>
+          </div>
+
+          <div class="module" onclick="selectModule(this, 'Notebook')">
+            <div class="icon">▱</div>
+            <span>Notebook</span>
+          </div>
+
+          <div class="module" onclick="selectModule(this, 'PC')">
+            <div class="icon">▥</div>
+            <span>PC</span>
+          </div>
+
+          <div class="module" onclick="selectModule(this, 'Gráficos')">
+            <div class="icon">▣</div>
+            <span>Gráficos</span>
+          </div>
+
+          <div class="module" onclick="selectModule(this, 'LCD/TV')">
+            <div class="icon">▤</div>
+            <span>LCD/TV</span>
+          </div>
+
+          <div
+            class="module custom"
+            onclick="selectModule(this, 'Personalizado')"
+          >
+            <div class="icon">⚒</div>
+            <span>Personalizado...</span>
+          </div>
+
+          <div class="module" onclick="selectModule(this, 'Favoritos')">
+            <div class="icon">☆</div>
+            <span>Favoritos</span>
+          </div>
+        </aside>
+
+        <!-- ==================================================
+             ÁRVORE
+        ================================================== -->
+
+        <aside class="tree" id="tree"></aside>
+
+        <!-- ==================================================
+             ÁREA PRINCIPAL
+        ================================================== -->
+
+        <main class="main">
+          <!-- TOOLBAR -->
+
+          <div class="toolbar">
+            <button
+              class="member"
+              onclick="notify('Área do Centro de Membros')"
+            >
+              Centro de Membros
+            </button>
+
+            <input
+              class="search"
+              id="search"
+              placeholder="Pesquisar modelo..."
+              oninput="filterTree()"
+            />
+          </div>
+
+          <!-- ==================================================
+               TELA INICIAL
+          ================================================== -->
+
+          <section class="hero" id="homeContent">
+            <h1>DADOS MAIS ÚTEIS</h1>
+
+            <p>Resolvendo Problemas com Conhecimento Experiente</p>
+
+            <div class="cards">
+              <!-- CARD 1 -->
+
+              <article
+                class="card"
+                onclick="notify('Mapa de Pontos selecionado')"
+              >
+                <div class="card-head">Mapa de Pontos</div>
+
+                <div class="visual board"></div>
+
+                <div class="number">
+                  <b>1</b>
+                </div>
+              </article>
+
+              <!-- CARD 2 -->
+
+              <article class="card" onclick="notify('Esquemático selecionado')">
+                <div class="card-head">Esquemático</div>
+
+                <div class="visual schematic">
+                  <svg viewBox="0 0 500 300">
+                    <g fill="none" stroke="#d21c76" stroke-width="2">
+                      <path
+                        d="M10 55H130V25H200M10 115H120V90H200M10 205H125V235H200"
+                      />
+
+                      <path
+                        d="M300 25H380V65H490M300 90H420V125H490M300 190H410V245H490"
+                      />
+
+                      <path d="M200 20H300V280H200Z" />
+
+                      <path d="M30 55v25m0 50v25m60-100v40m-30 65v35" />
+
+                      <path d="M380 65v30m40 30v30m-10 70v25" />
+                    </g>
+
+                    <g fill="#1745a0" font-family="monospace" font-size="13">
+                      <text x="210" y="45">U3000</text>
+                      <text x="212" y="72">VDD1_1V8</text>
+                      <text x="212" y="95">VDD1_0V8</text>
+                      <text x="212" y="120">VDD_CPU</text>
+                      <text x="212" y="150">SW_PWR</text>
+                      <text x="212" y="178">BOOT</text>
+                      <text x="212" y="207">GND</text>
+                      <text x="212" y="235">VDD_LX</text>
+                      <text x="25" y="48">C3002</text>
+                      <text x="382" y="58">L2000</text>
+                    </g>
+
+                    <g fill="#1745a0">
+                      <circle cx="130" cy="55" r="4" />
+
+                      <circle cx="380" cy="65" r="4" />
+
+                      <circle cx="120" cy="115" r="4" />
+
+                      <circle cx="420" cy="125" r="4" />
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="number">
+                  <b>2</b>
+                </div>
+              </article>
+
+              <!-- CARD 3 -->
+
+              <article
+                class="card"
+                onclick="notify('Alinhamento de Camadas selecionado')"
+              >
+                <div class="card-head">Alinhamento de Camadas</div>
+
+                <div class="visual layers"></div>
+
+                <div class="number">
+                  <b>3</b>
+                </div>
+              </article>
+
+              <!-- CARD 4 -->
+
+              <article
+                class="card"
+                onclick="notify('Diagrama de Etiquetagem selecionado')"
+              >
+                <div class="card-head">Diagrama de Etiquetagem</div>
+
+                <div class="visual labels">
+                  <div class="pads" id="pads"></div>
+
+                  <div class="tag">
+                    U7000-1: Pino A1 está no canto inferior esquerdo<br />
+                    U7000-2: Perto de C5705 é um posicionamento
+                  </div>
+
+                  <div class="tag">
+                    L7800: O ponto vermelho é o Pino A1<br />
+                    L7800-2: Perto de C7805 é um posicionamento
+                  </div>
+                </div>
+
+                <div class="number">
+                  <b>4</b>
+                </div>
+              </article>
+
+              <!-- CARD 5 -->
+
+              <article
+                class="card"
+                onclick="notify('Casos de Defeitos selecionado')"
+              >
+                <div class="card-head">Casos de Defeitos</div>
+
+                <div class="visual cases">
+                  <div class="casechip"></div>
+
+                  <div class="casechip"></div>
+
+                  <div class="case-text">
+                    Após o telefone não iniciar e desligar, descobriu-se que o
+                    U4500 foi danificado. Após substituí-lo, o dispositivo liga
+                    normalmente.
+                  </div>
+                </div>
+
+                <div class="number">
+                  <b>5</b>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================================================
+               VISUALIZADOR DE PDF
+          ================================================== -->
+
+          <section id="pdfViewer" class="pdf-viewer" style="display: none">
+            <!-- CABEÇALHO -->
+
+            <div class="pdf-header">
+              <div class="pdf-title-area">
+                <span class="pdf-document-icon"> 📄 </span>
+
+                <span id="pdfTitle" class="pdf-title"> Documento.pdf </span>
+              </div>
+
+              <div id="pdfCounter" class="pdf-counter">PDF 1 de 1</div>
+            </div>
+
+            <!-- ÁREA DO DOCUMENTO -->
+
+            <div class="pdf-content" id="pdfContent">
+              <div class="pdf-pages" id="pdfPages"></div>
+            </div>
+
+            <!-- CONTROLES -->
+
+            <div class="pdf-controls">
+              <!-- PÁGINA ANTERIOR -->
+
+              <button
+                class="pdf-control-button"
+                onclick="previousPage()"
+                title="Página anterior"
+              >
+                ‹
+              </button>
+
+              <!-- PÁGINA -->
+
+              <span id="pageCounter" class="page-counter"> Página 1 </span>
+
+              <!-- PRÓXIMA PÁGINA -->
+
+              <button
+                class="pdf-control-button"
+                onclick="nextPage()"
+                title="Próxima página"
+              >
+                ›
+              </button>
+
+              <div class="control-separator"></div>
+
+              <!-- ZOOM -->
+
+              <button
+                class="pdf-control-button zoom-button"
+                onclick="zoomOut()"
+                title="Diminuir zoom"
+              >
+                −
+              </button>
+
+              <span id="zoomValue" class="zoom-value"> 100% </span>
+
+              <button
+                class="pdf-control-button zoom-button"
+                onclick="zoomIn()"
+                title="Aumentar zoom"
+              >
+                +
+              </button>
+
+              <div class="control-separator"></div>
+
+              <!-- PDF ANTERIOR -->
+
+              <button class="pdf-navigation-button" onclick="previousPdf()">
+                ↑ Anterior
+              </button>
+
+              <span id="pdfKeyboardHint" class="keyboard-hint"> ↑ ↓ PDFs </span>
+
+              <!-- PDF PRÓXIMO -->
+
+              <button class="pdf-navigation-button" onclick="nextPdf()">
+                ↓ Próximo
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================================================
+         STATUS
+    ================================================== -->
+
+    <div class="status">● Sistema local • Interface demonstrativa</div>
+
+    <!-- ==================================================
+         TOAST
+    ================================================== -->
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ==================================================
+         INPUT PDF
+    ================================================== -->
+
+    <input
+      type="file"
+      id="pdfInput"
+      accept="application/pdf,.pdf"
+      multiple
+      style="display: none"
+    />
+
+    <!-- ==================================================
+         PDF.JS
+    ================================================== -->
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs"
+      type="module"
+    ></script>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
